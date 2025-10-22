@@ -158,9 +158,9 @@ export class StylesReconciler {
 
           // IMPORTANTE: También actualizar w:name para evitar nombres duplicados
           if (style["w:name"] && Array.isArray(style["w:name"]) && style["w:name"][0]?.$) {
-            const originalName = style["w:name"][0].$.["w:val"];
+            const originalName = style["w:name"][0].$["w:val"];
             const newName = prefix + originalName;
-            style["w:name"][0].$.["w:val"] = newName;
+            style["w:name"][0].$["w:val"] = newName;
             this.log.debug({ originalName, newName }, `Nombre de estilo actualizado: ${originalName} -> ${newName}`);
           }
 
